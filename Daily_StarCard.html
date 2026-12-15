@@ -1,945 +1,1017 @@
 <!DOCTYPE html>
-<html lang="zh-HK" class="h-full bg-slate-950 text-slate-100">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HKIIT 柴灣分校 ✦ VIP 幸運星光刮刮卡</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HKIIT 聖誕星光刮刮卡 ✦ 今日專屬聖誕歌聲</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans TC"', '"Outfit"', 'sans-serif'],
-                        outfit: ['"Outfit"', 'sans-serif'],
-                    },
-                    colors: {
-                        gold: {
-                            100: '#fef9c3',
-                            300: '#fde047',
-                            400: '#facc15',
-                            500: '#eab308',
-                            600: '#ca8a04',
-                            700: '#a16207',
-                        }
-                    },
-                    animation: {
-                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float-card': 'floatCard 4s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        pulseGlow: {
-                            '0%, 100%': { filter: 'drop-shadow(0 0 15px rgba(234, 179, 8, 0.3))' },
-                            '50%': { filter: 'drop-shadow(0 0 30px rgba(234, 179, 8, 0.7))' },
-                        },
-                        floatCard: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-6px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Ambient luxe radial glow background */
-        .luxe-bg {
-            background-color: #07090e;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(202, 138, 4, 0.22) 0%, transparent 55%),
-                radial-gradient(circle at 100% 100%, rgba(147, 51, 234, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 0% 80%, rgba(234, 179, 8, 0.1) 0%, transparent 45%);
-        }
+  <style>
+    :root {
+      --gold-light: #fde68a;
+      --gold-main: #f59e0b;
+      --gold-dark: #b45309;
+      --xmas-red: #dc2626;
+      --xmas-deep-red: #7f1d1d;
+      --xmas-pine: #064e3b;
+    }
 
-        /* Golden Glassmorphism card container */
-        .gold-glass {
-            background: rgba(18, 22, 34, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-        }
+    body {
+      font-family: 'Noto Sans TC', 'Outfit', sans-serif;
+      overscroll-behavior-y: contain;
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #ffffff 0%, #fde047 40%, #ca8a04 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .font-outfit {
+      font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+    }
 
-        .gold-border-glow {
-            box-shadow: 0 0 20px rgba(234, 179, 8, 0.25);
-        }
+    /* 聖誕奢華深邃星空背景 */
+    .xmas-luxe-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.18) 0%, transparent 50%),
+        linear-gradient(160deg, #090d16 0%, #141824 45%, #1a0f14 100%);
+      min-height: 100dvh;
+    }
 
-        /* Touch interaction polish */
-        #scratchCanvas {
-            touch-action: none;
-            cursor: pointer;
-        }
+    /* 金色金屬玻璃擬態卡片 */
+    .gold-glass {
+      background: linear-gradient(145deg, rgba(30, 35, 48, 0.88), rgba(22, 16, 20, 0.94));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(253, 230, 138, 0.35);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        0 0 30px rgba(245, 158, 11, 0.15);
+    }
 
-        /* Particle Overlay Canvas */
-        #confettiCanvas {
-            pointer-events: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 60;
-        }
-    </style>
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(245, 158, 11, 0.3), 0 0 35px rgba(220, 38, 38, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(253, 230, 138, 0.55), 0 0 48px rgba(220, 38, 38, 0.35);
+      }
+    }
+
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    @keyframes eq-bounce {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+
+    .animate-pulse-glow {
+      animation: pulse-glow 3.2s infinite ease-in-out;
+    }
+
+    .animate-float {
+      animation: float-card 4.5s infinite ease-in-out;
+    }
+
+    .shine-sweep {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine-sweep::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      animation: shine 4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    #scratchCanvas {
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #scratchCanvas:active {
+      cursor: grabbing;
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: linear-gradient(to top, #f59e0b, #fde68a);
+      border-radius: 9999px;
+      height: 6px;
+    }
+
+    .playing .eq-bar:nth-child(1) { animation: eq-bounce 0.6s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(2) { animation: eq-bounce 0.45s infinite ease-in-out 0.15s; }
+    .playing .eq-bar:nth-child(3) { animation: eq-bounce 0.7s infinite ease-in-out 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation: eq-bounce 0.5s infinite ease-in-out 0.1s; }
+  </style>
 </head>
-<body class="h-full luxe-bg font-sans flex flex-col justify-between items-center text-slate-100 overflow-x-hidden selection:bg-amber-500 selection:text-black">
 
-    <!-- Celebration Particles -->
-    <canvas id="confettiCanvas"></canvas>
+<body class="xmas-luxe-bg text-white relative overflow-x-hidden flex flex-col justify-between">
+  <!-- 背景飄雪畫布 -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <!-- 慶祝彩紙粒子畫布 -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-    <!-- Top Navigation Header with GitHub HKIIT White Logo -->
-    <header class="w-full max-w-md px-5 pt-6 flex justify-between items-center z-20">
-        <div class="flex items-center space-x-2">
-            <img id="hkiitLogoImg" src="https://raw.githubusercontent.com/HKIIT-CW/HKIIT_DailyStickDrawer/main/HKIIT_logo_Single_color_horizontal_reverse.png" alt="HKIIT Logo" class="h-12 w-auto object-contain" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/HKIIT-CW/HKIIT_DailyStickDrawer/refs/heads/main/HKIIT_logo_Single_color_horizontal_reverse.png';">
-        </div>
-        
-        <div class="flex items-center space-x-2">
-            <!-- Language Toggle Button (ZH / EN) -->
-            <button id="langToggleBtn" onclick="toggleLanguage()" class="h-9 px-3 rounded-xl bg-slate-900/80 border border-amber-500/30 text-amber-300 font-outfit font-bold text-xs flex items-center justify-center hover:bg-slate-800 transition active:scale-95 shadow-sm" title="Switch Language / 切換語言">
-                EN
-            </button>
-            <button id="soundToggleBtn" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-900/80 border border-amber-500/30 text-amber-300 flex items-center justify-center hover:bg-slate-800 transition active:scale-95 shadow-sm" title="聲音效果">
-                <i id="soundIcon" class="fa-solid fa-volume-high text-xs"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Main Scratch Area -->
-    <main class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-4 py-3 relative z-10">
-        
-        <!-- Header Label & Title -->
-        <div class="text-center mb-3">
-            <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[13px] font-semibold tracking-wider uppercase mb-1.5">
-                <i class="fa-solid fa-sparkles text-amber-400"></i>
-                <span>Special Souvenir at Chai Wan</span>
-            </div>
-            <h1 id="mainHeadline" class="text-2xl font-extrabold gold-gradient-text tracking-wide mb-1">
-                刮出今日幸運星光 ✦
-            </h1>
-        </div>
-
-        <!-- SCRATCH CARD CONTAINER (Reserves layout flow so middle block stays perfectly centered) -->
-        <div class="relative w-full max-w-sm min-h-[580px] rounded-3xl gold-glass gold-border-glow p-5 flex flex-col justify-between items-center overflow-hidden animate-float-card shadow-2xl">
-            
-            <!-- UNDERLYING REVEALED CONTENT -->
-            <div id="cardRevealedContent" class="w-full h-full flex flex-col justify-between items-center text-center opacity-100 space-y-2">
-                
-                <!-- POSITION 1: 柴灣分校 專屬幸運配對課程 -->
-                <div id="courseBlock" class="w-full bg-gradient-to-r from-amber-500/20 via-amber-400/30 to-amber-500/20 border border-amber-400/50 rounded-2xl p-2.5 shadow-md transform transition-all duration-500 opacity-0 scale-95 pointer-events-none">
-                    <div class="text-[14px] text-amber-300 font-bold tracking-widest uppercase mb-0.5 flex items-center justify-center space-x-1">
-                        <i class="fa-solid fa-graduation-cap text-amber-400"></i>
-                        <span id="courseHeaderLabel">柴灣分校 專屬幸運配對課程</span>
-                    </div>
-                    <div id="cardCourseName" class="font-black text-[15px] text-amber-100 tracking-wide">
-                        IT114107 Game Software Development
-                    </div>
-                </div>
-
-                <!-- POSITION 2: 今日幸運指數 & 幸運短句 (Visible through central scratch marks) -->
-                <div id="luckBlock" class="my-auto py-2 px-1 w-full">
-                    <div class="text-[14px] text-amber-400 font-bold tracking-widest uppercase mb-1 flex items-center justify-center space-x-1">
-                        <i class="fa-solid fa-certificate"></i>
-                        <span id="luckIndexLabel">今日幸運指數</span>
-                    </div>
-                    
-                    <!-- Stars container -->
-                    <div id="starsContainer" class="flex justify-center space-x-1 text-2xl text-amber-400 drop-shadow-[0_0_12px_rgba(250,204,21,0.9)] my-1">
-                    </div>
-
-                    <h2 id="cardTitle" class="text-lg font-black text-amber-300 gold-gradient-text my-1.5">
-                        【星光熠熠 • 大吉】
-                    </h2>
-                    <p id="cardQuote" class="text-[14px] text-slate-200 leading-relaxed font-normal bg-slate-900/70 p-3 rounded-2xl border border-amber-500/20 backdrop-blur-sm shadow-inner w-full">
-                        「氣場全開！今日幸運指數直衝雲宵，任何決策皆有如神助。」
-                    </p>
-                </div>
-
-                <!-- POSITION 3: 靈魂主題曲 YouTube 播放區 -->
-                <div id="youtubeBlock" class="w-full bg-gradient-to-br from-slate-900/90 to-slate-950/90 rounded-2xl p-3 border border-amber-500/30 flex flex-col items-center shadow-lg transform transition-all duration-500 opacity-0 scale-95 pointer-events-none">
-                    <div class="flex items-center space-x-1.5 text-[10px] text-red-400 font-bold uppercase tracking-wider mb-1">
-                        <i class="fa-brands fa-youtube text-xs"></i>
-                        <span id="soulSongLabel">靈魂主題曲</span>
-                    </div>
-                    <div id="cardSongTitle" class="font-bold text-sm text-slate-100 mb-0.5 line-clamp-1">
-                        Beyond - 《海闊天空》
-                    </div>
-                    <div id="cardSongDesc" class="text-[11px] text-slate-400 mb-3 line-clamp-1">
-                        「原諒我這一生不羈放縱愛自由」
-                    </div>
-
-                    <a id="cardYoutubeBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" onclick="openYoutubeLink(event, this.href)" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-xs flex items-center justify-center space-x-2 transition active:scale-95 shadow-md shadow-red-600/30 relative z-30 cursor-pointer">
-                        <i class="fa-solid fa-play text-xs"></i>
-                        <span id="youtubeBtnLabel">點擊進入 YouTube 播放</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- OVERLAY HTML5 CANVAS SCRATCH LAYER -->
-            <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full z-20 rounded-3xl"></canvas>
-
-            <!-- SCRATCH PROGRESS INDICATOR -->
-            <div id="scratchPrompt" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-slate-950/80 border border-amber-500/40 text-[11px] text-amber-300 font-semibold shadow-lg backdrop-blur-md pointer-events-none flex items-center space-x-2">
-                <i class="fa-solid fa-hand-pointer animate-bounce text-amber-400"></i>
-                <span id="progressText">用手指劃開塗層 (0%)</span>
-            </div>
-        </div>
-
-        <!-- Action Control Buttons -->
-        <div class="w-full max-w-xs flex space-x-3 mt-4">
-            <button onclick="shareResult()" class="flex-1 py-3 px-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 text-amber-300 font-bold text-xs flex items-center justify-center space-x-2 hover:bg-slate-800 active:scale-95 transition shadow-lg">
-                <i class="fa-solid fa-share-nodes"></i>
-                <span id="shareBtnLabel">分享今日幸運</span>
-            </button>
-            <button onclick="pickNewRandomCard()" class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 text-slate-950 font-extrabold text-xs flex items-center justify-center space-x-2 hover:brightness-110 active:scale-95 transition shadow-lg shadow-amber-500/20">
-                <i class="fa-solid fa-rotate-right"></i>
-                <span id="newCardBtnLabel">換一張刮刮卡</span>
-            </button>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full max-w-md py-3 text-center text-[11px] text-slate-500 z-10 font-outfit tracking-wider">
-        HKIIT CHAI WAN • NFC SOUVENIR
-    </footer>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-12 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center space-x-2">
-        <i class="fa-solid fa-circle-check"></i>
-        <span id="toastText">已複製到剪貼簿！</span>
+  <!-- 頂部導覽欄 -->
+  <header class="relative z-20 w-full max-w-md mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img
+        src="./HKIIT_logo_Single_color_horizontal_reverse.png"
+        alt="HKIIT Logo"
+        class="h-12 sm:h-14 w-auto object-contain"
+        onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='https://raw.githubusercontent.com/HKIIT-CW/HKIIT_DailyStickDrawer/main/HKIIT_logo_Single_color_horizontal_reverse.png';}else{this.style.display='none';document.getElementById('logoFallback').classList.remove('hidden');}"
+      />
+      <div id="logoFallback" class="hidden flex items-center gap-1.5 bg-white/10 border border-amber-300/30 px-2.5 py-1 rounded-lg">
+        <i class="fa-solid fa-snowflake text-amber-300 text-xs"></i>
+        <span class="font-outfit font-bold tracking-wider text-xs text-amber-200">HKIIT</span>
+      </div>
+      <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-red-600/30 border border-red-400/40 text-red-200 font-medium shrink-0">
+        🎄 聖誕倒數特別版
+      </span>
     </div>
 
-    <!-- JAVASCRIPT LOGIC & CANVAS ENGINE -->
-    <script>
-        const DEFAULT_CARDS = [
-            {
-                id: 1,
-                stars: 5,
-                courseName: "IT114107 Game Software Development",
-                title: "【星光熠熠 • 極致幸運】",
-                title_en: "[Radiant Starlight • Ultimate Luck]",
-                quote: "氣場全開！今日幸運指數直衝雲宵，任何決策與嘗試皆有如神助，勇敢大膽衝刺吧！",
-                quote_en: "Full aura activated! Your luck index is sky-high today—every decision and attempt goes smoothly. Go bold and shine!",
-                songTitle: "Beyond - 《海闊天空》",
-                songTitle_en: "Beyond - Boundless Oceans, Vast Skies",
-                songDesc: "「原諒我這一生不羈放縱愛自由」",
-                songDesc_en: "\"Forgive me for loving freedom unrestrained all my life\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=Beyond+海闊天空+MV"
-            },
-            {
-                id: 2,
-                stars: 5,
-                courseName: "IT114122 Cybersecurity",
-                title: "【鴻運當頭 • 財感爆棚】",
-                title_en: "[Fortune Rising • Peak Prosperity]",
-                quote: "好運連連，驚喜不斷！今日特別容易獲得意想不到的禮物或貴人相助。",
-                quote_en: "Good luck and endless surprises! Today you are especially likely to receive unexpected gifts or helpful allies.",
-                songTitle: "陳奕迅 - 《幸福摩天輪》",
-                songTitle_en: "Eason Chan - Ferris Wheel of Happiness",
-                songDesc: "「追追趕趕高高低低，深呼吸然後與你執手相隨」",
-                songDesc_en: "\"Chasing up and down through highs and lows, take a deep breath and walk hand in hand\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=陳奕迅+幸福摩天輪+MV"
-            },
-            {
-                id: 3,
-                stars: 4,
-                courseName: "IT114124 AI & Smart Technology",
-                title: "【溫柔歲月 • 愜意自在】",
-                title_en: "[Gentle Moments • Peaceful Bliss]",
-                quote: "給心靈留一片溫暖淨土，享受身邊小小的幸福，愛與好運正在路上奔向你。",
-                quote_en: "Leave a warm sanctuary for your soul and savor the little joys around you—love and luck are on their way.",
-                songTitle: "Dear Jane - 《銀河修理員》",
-                songTitle_en: "Dear Jane - Galactic Repairman",
-                songDesc: "「祝你在亂流下平安，祝你在惡浪裏悠然」",
-                songDesc_en: "\"Wishing you peace amid turbulence, wishing you calm amid fierce waves\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=Dear+Jane+銀河修理員+MV"
-            },
-            {
-                id: 4,
-                stars: 4,
-                courseName: "IT114214 Digital Media Technology",
-                title: "【獨處靈感 • 思考突破】",
-                title_en: "[Solitary Spark • Mind Breakthrough]",
-                quote: "適合沉澱思緒的一天。在安靜中尋找獨特靈感，你會發現困惑許久的問題迎刃而解。",
-                quote_en: "A great day to settle your thoughts. Find unique inspiration in quiet moments, and lingering puzzles will solve themselves.",
-                songTitle: "林家謙 - 《一人之境》",
-                songTitle_en: "Terence Lam - Solitude",
-                songDesc: "「派對裏緊抱感觸跳舞，派對後獨自歸家亦好」",
-                songDesc_en: "\"Dancing with emotion at the party, yet heading home alone afterward feels just as good\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=林家謙+一人之境+MV"
-            },
-            {
-                id: 5,
-                stars: 5,
-                courseName: "IT114107 Game Software Development",
-                title: "【陽光破雲 • 萬事順意】",
-                title_en: "[Sunbeams Breaking Clouds • Smooth Sailing]",
-                quote: "心中若有陽光，無懼任何風雨！今日笑口常開，周遭的人都會被你的能量吸引。",
-                quote_en: "With sunshine in your heart, fear no storm! Keep smiling today—everyone around you will be drawn to your positive energy.",
-                songTitle: "周杰倫 - 《晴天》",
-                songTitle_en: "Jay Chou - Sunny Day",
-                songDesc: "「刮風這天試過握著妳手」",
-                songDesc_en: "\"On that windy day I tried holding your hand\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=周杰倫+晴天+MV"
-            },
-            {
-                id: 6,
-                stars: 5,
-                courseName: "IT114122 Cybersecurity",
-                title: "【青春記憶 • 靈感綻放】",
-                title_en: "[Youthful Memories • Blossoming Inspiration]",
-                quote: "回憶與靈感交織的一天，勇於嘗試新事物，必能碰撞出閃耀火花！",
-                quote_en: "A day where memories and inspiration intertwine—dare to try new things and spark brilliant ideas!",
-                songTitle: "張敬軒 - 《櫻花樹下》",
-                songTitle_en: "Hins Cheung - Under the Cherry Blossom Tree",
-                songDesc: "「如有天櫻花再開，願和你再聚」",
-                songDesc_en: "\"If one day the cherry blossoms bloom again, I wish to reunite with you\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=張敬軒+櫻花樹下+MV"
-            },
-            {
-                id: 7,
-                stars: 4,
-                courseName: "IT114124 AI & Smart Technology",
-                title: "【深層沉澱 • 重新出發】",
-                title_en: "[Deep Reflection • Fresh Start]",
-                quote: "整理好心情，放慢腳步。每一次停頓都是為了下一次更優雅地騰飛。",
-                quote_en: "Gather your thoughts and slow your pace. Every pause prepares you for an even more graceful leap forward.",
-                songTitle: "MC 張天賦 - 《記憶棉》",
-                songTitle_en: "MC Cheung - Memory Foam",
-                songDesc: "「下意識找尋你的背影」",
-                songDesc_en: "\"Subconsciously searching for your silhouette\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=MC+張天賦+記憶棉+MV"
-            },
-            {
-                id: 8,
-                stars: 5,
-                courseName: "IT114214 Digital Media Technology",
-                title: "【宇宙能量 • 突破界限】",
-                title_en: "[Cosmic Energy • Breaking Boundaries]",
-                quote: "無畏無懼！身上的熱情與潛能即將爆發，勇敢追尋心中的熱愛與夢想。",
-                quote_en: "Fearless and bold! Your passion and potential are about to ignite—bravely chase what you love and dream of.",
-                songTitle: "G.E.M. 鄧紫棋 - 《光年之外》",
-                songTitle_en: "G.E.M. - Light Years Away",
-                songDesc: "「感受停頓的時間，相擁在光年之外」",
-                songDesc_en: "\"Feeling time stand still, embracing light years away\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=鄧紫棋+光年之外+MV"
-            },
-            {
-                id: 9,
-                stars: 4,
-                courseName: "IT114107 Game Software Development",
-                title: "【邏輯清晰 • 心靈解毒】",
-                title_en: "[Crystal Logic • Mind Detox]",
-                quote: "頭腦格外清醒，理清思緒能讓你輕鬆破解生活中的迷思，重獲掌控感。",
-                quote_en: "Your mind is remarkably clear today—sorting through your thoughts lets you untangle daily puzzles and regain control.",
-                songTitle: "容祖兒 - 《心之科學》",
-                songTitle_en: "Joey Yung - Science of the Heart",
-                songDesc: "「聽說分手的傷痛痛過破骨」",
-                songDesc_en: "\"Understanding the heart with clarity brings strength to heal\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=容祖兒+心之科學+MV"
-            },
-            {
-                id: 10,
-                stars: 5,
-                courseName: "IT114122 Cybersecurity",
-                title: "【實力爆發 • 一擊即中】",
-                title_en: "[Peak Power • Bullseye Hit]",
-                quote: "積攢已久的力量今日迎來關鍵突破，展現自信，成果將超乎預期！",
-                quote_en: "The strength you have built reaches a breakthrough today—show your confidence and exceed every expectation!",
-                songTitle: "古巨基 - 《必殺技》",
-                songTitle_en: "Leo Ku - Signature Move",
-                songDesc: "「求你別要如從前純熟地碰我」",
-                songDesc_en: "\"Unleash your signature strength when the moment arrives\"",
-                youtubeUrl: "https://www.youtube.com/results?search_query=古巨基+必殺技+MV"
-            }
-        ];
+    <!-- 音效開關按鈕 -->
+    <button
+      id="soundToggleBtn"
+      type="button"
+      aria-label="切換音效"
+      class="w-9 h-9 shrink-0 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/30 flex items-center justify-center text-amber-200 transition active:scale-95"
+    >
+      <i id="soundIcon" class="fa-solid fa-volume-high text-sm"></i>
+    </button>
+  </header>
 
-        const I18N = {
-            zh: {
-                pageTitle: "HKIIT 柴灣分校 ✦ VIP 幸運星光刮刮卡",
-                langBtnLabel: "EN",
-                soundBtnTitle: "聲音效果",
-                mainHeadline: "刮出今日幸運星光 ✦",
-                courseHeaderLabel: "柴灣分校 專屬幸運配對課程",
-                luckIndexLabel: "今日幸運指數",
-                soulSongLabel: "靈魂主題曲",
-                youtubeBtnLabel: "點擊進入 YouTube 播放",
-                canvasHeadline: "滑動手指劃開塗層",
-                promptStart: "用手指劃開塗層 (0%)",
-                promptProgress: (pct) => `已刮開 ${pct}%`,
-                shareBtnLabel: "分享今日幸運",
-                newCardBtnLabel: "換一張刮刮卡",
-                soundOnToast: "音效已開啟 🔊",
-                soundOffToast: "音效已靜音 🔇",
-                copySuccessToast: "結果已複製到剪貼簿！📋",
-                copyFailToast: "複製失敗，請手動複製",
-                shareTitle: "HKIIT VIP 幸運刮刮卡",
-                shareBody: (starsTxt, title, courseName, quote, songTitle, url) =>
-                    `✨ 我刮出了 VIP 幸運指數：[${starsTxt}]\n${title}\n🎓 配對柴灣 IT 課程：${courseName}\n\n「${quote}」\n\n🎵 今日專屬主題曲：${songTitle}\n👉 點擊收聽：${url}`
-            },
-            en: {
-                pageTitle: "HKIIT Chai Wan ✦ VIP Lucky Starlight Scratch Card",
-                langBtnLabel: "中",
-                soundBtnTitle: "Sound Effects",
-                mainHeadline: "Scratch Your Lucky Starlight ✦",
-                courseHeaderLabel: "Chai Wan Campus Matched Programme",
-                luckIndexLabel: "Today's Luck Index",
-                soulSongLabel: "Soul Theme Song",
-                youtubeBtnLabel: "Watch on YouTube",
-                canvasHeadline: "Swipe to Scratch Foil",
-                promptStart: "Swipe to scratch (0%)",
-                promptProgress: (pct) => `Scratched ${pct}%`,
-                shareBtnLabel: "Share Luck",
-                newCardBtnLabel: "New Card",
-                soundOnToast: "Sound On 🔊",
-                soundOffToast: "Sound Muted 🔇",
-                copySuccessToast: "Copied to clipboard! 📋",
-                copyFailToast: "Copy failed, please copy manually",
-                shareTitle: "HKIIT VIP Lucky Scratch Card",
-                shareBody: (starsTxt, title, courseName, quote, songTitle, url) =>
-                    `✨ I scratched a VIP Luck Index: [${starsTxt}]\n${title}\n🎓 Matched Chai Wan IT Programme: ${courseName}\n\n"${quote}"\n\n🎵 Today's Theme Song: ${songTitle}\n👉 Listen now: ${url}`
-            }
-        };
+  <!-- 主內容區 -->
+  <main class="relative z-10 w-full max-w-md mx-auto px-4 py-2 flex-1 flex flex-col items-center justify-center">
+    <!-- 徽章、主標題與聖誕倒數提醒 -->
+    <div class="text-center mb-4">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-red-900/70 via-amber-900/60 to-emerald-900/70 border border-amber-300/40 text-amber-200 text-xs font-medium mb-2 shadow-sm">
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+        <span>NFC Christmas Special Souvenir</span>
+      </div>
+      <h1 class="text-2xl sm:text-[26px] font-black tracking-wide bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 bg-clip-text text-transparent drop-shadow">
+        刮出今日聖誕星光 ✦
+      </h1>
+      <p id="countdownBanner" class="text-xs sm:text-sm text-amber-100/90 mt-1.5 font-medium">
+        🎄 聖誕節快到了！刮開領取今日專屬祝福
+      </p>
+    </div>
 
-        let currentLang = 'zh';
-        let cardsPool = [...DEFAULT_CARDS];
-        let currentCard = null;
-        let isScratchedComplete = false;
-        let soundEnabled = true;
-        let audioCtx = null;
+    <!-- 核心刮刮卡容器 -->
+    <div class="w-full gold-glass rounded-3xl p-4 sm:p-5 animate-pulse-glow animate-float relative overflow-hidden">
+      <!-- 卡片頂部日期與聖誕倒數標籤 -->
+      <div class="flex items-center justify-between border-b border-amber-200/15 pb-2.5 mb-3">
+        <div class="flex items-center gap-2">
+          <span id="cardDateBadge" class="font-outfit font-extrabold text-xs px-2.5 py-1 rounded-lg bg-gradient-to-r from-red-600 to-amber-600 text-white shadow">
+            DEC 15
+          </span>
+          <span id="cardStatusPill" class="text-[11px] text-amber-200/85">
+            <i class="fa-solid fa-sparkles text-amber-300 mr-0.5"></i>今日限定卡
+          </span>
+        </div>
+        <span class="text-xs font-outfit text-emerald-300 font-semibold" id="xmasRemainTag">
+          🎄 距離聖誕 10 日
+        </span>
+      </div>
 
-        let canvas, ctx;
-        let isDrawing = false;
-        let scratchedPixelsPercentage = 0;
-        let lastScratchSoundTime = 0;
+      <!-- 刮刮樂互動區域（底層揭曉內容 + 頂層聖誕插畫刮膜Canvas） -->
+      <div class="relative rounded-2xl overflow-hidden border border-amber-300/30 bg-gradient-to-b from-slate-900/95 via-red-950/35 to-slate-900/95 min-h-[375px] flex flex-col justify-between">
+        <!-- 底層：刮開後揭曉的內容 -->
+        <div id="cardRevealedContent" class="p-4 flex flex-col justify-between h-full min-h-[375px] relative z-10">
+          <!-- 上半：幸運指數與運勢標題 -->
+          <div class="text-center">
+            <div class="text-[11px] tracking-widest text-amber-300/80 uppercase mb-1">
+              今日聖誕幸運指數
+            </div>
+            <div id="luckyStarsRow" class="flex items-center justify-center gap-1.5 text-amber-400 text-base mb-2"></div>
 
-        window.addEventListener('DOMContentLoaded', () => {
-            initWebAudio();
-            initCanvasScratch();
-            applyLanguageUI();
-            pickNewRandomCard();
+            <div class="inline-block px-3 py-1 rounded-xl bg-amber-400/10 border border-amber-300/30 mb-2">
+              <h2 id="fortuneTitle" class="text-lg sm:text-xl font-black text-amber-200 tracking-wide">
+                【星光熠熠 • 聖誕大吉】
+              </h2>
+            </div>
+
+            <p id="fortuneQuote" class="text-xs sm:text-sm text-gray-100 leading-relaxed px-1">
+              聖誕鐘聲即將敲響，你的創意與努力正閃閃發光，年底前必有令人驚喜的好消息！
+            </p>
+          </div>
+
+          <!-- 中段：今日專屬聖誕歌聲播放器 -->
+          <div class="my-3 rounded-2xl bg-black/45 border border-amber-300/25 p-3 shine-sweep">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button
+                  id="playMusicBtn"
+                  type="button"
+                  class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-amber-400 to-red-600 text-white flex items-center justify-center shadow-lg hover:brightness-110 active:scale-95 transition"
+                >
+                  <i id="playMusicIcon" class="fa-solid fa-play text-sm ml-0.5"></i>
+                </button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-200 font-medium">
+                      今日專屬聖誕歌聲
+                    </span>
+                    <div id="equalizerBars" class="flex items-end gap-0.5 h-4">
+                      <span class="eq-bar"></span>
+                      <span class="eq-bar"></span>
+                      <span class="eq-bar"></span>
+                      <span class="eq-bar"></span>
+                    </div>
+                  </div>
+                  <p id="songTitleText" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">
+                    Jingle Bells (星光八音盒)
+                  </p>
+                </div>
+              </div>
+              <span class="text-[11px] font-outfit text-amber-200/75 shrink-0">
+                ♪ 聖誕旋律
+              </span>
+            </div>
+          </div>
+
+          <!-- 下半：柴灣分校課程推薦區塊（立即加入 ! 數碼媒體科技高級文憑超連結 @Chai Wan） -->
+          <div class="rounded-xl bg-emerald-950/45 border border-emerald-400/25 p-2.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>聖誕靈感充電站</span>
+              </span>
+              <span class="text-[10px] font-outfit px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                @Chai Wan
+              </span>
+            </div>
+
+            <a
+              href="https://www.vtc.edu.hk/admission/tc/programme/it114214-higher-diploma-in-digital-media-technology/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-wrap items-center gap-1.5 text-xs font-bold text-amber-100 hover:text-amber-300 transition group"
+            >
+              <span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-amber-500 to-red-500 text-white text-[10px] font-extrabold shadow-sm">
+                立即加入 !
+              </span>
+              <span id="programmeTitle" class="underline decoration-amber-300/60 underline-offset-2">
+                數碼媒體科技高級文憑
+              </span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-amber-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+
+            <p id="programmeDesc" class="text-[11px] text-gray-300 mt-1 leading-snug">
+              用鏡頭、動態圖像與互動科技捕捉冬日節慶光影，創作屬於你的視覺故事！
+            </p>
+          </div>
+        </div>
+
+        <!-- 頂層：聖誕插畫刮膜 Canvas -->
+        <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full z-20 rounded-2xl"></canvas>
+      </div>
+
+      <!-- 卡片底部操作與明日倒數提示 -->
+      <div class="mt-3.5 flex items-center justify-between gap-2">
+        <div id="nextUnlockTimer" class="text-[11px] text-amber-100/75 flex items-center gap-1.5">
+          <i class="fa-solid fa-hand-pointer text-amber-300"></i>
+          <span>用手指刮開聖誕圖解鎖今日祝福</span>
+        </div>
+
+        <button
+          id="shareBtn"
+          type="button"
+          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 text-xs font-bold transition active:scale-95"
+        >
+          <i class="fa-solid fa-share-nodes"></i>
+          <span>分享今日好運</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="relative z-20 w-full max-w-md mx-auto px-4 py-3 text-center">
+    <p class="text-[11px] text-gray-400">
+      HKIIT Chai Wan • 每日一拍 NFC 領取今日聖誕祝福
+    </p>
+  </footer>
+
+  <!-- Toast 提示訊息 -->
+  <div
+    id="toastMsg"
+    class="fixed bottom-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-amber-500 text-slate-950 font-bold text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    已複製今日聖誕祝福！
+  </div>
+
+  <!-- 隱藏的 HTML5 Audio（當設定了自訂 mp3Url 時使用） -->
+  <audio id="customAudioPlayer" preload="none"></audio>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. 聖誕刮膜封面圖設定（已對應你上傳至 GitHub main 的兩張圖片）
+     * ============================================================================
+     */
+    const XMAS_COVERS = [
+      {
+        local: "./cover_for_Xmas.jpeg",
+        fallback: "https://raw.githubusercontent.com/HKIIT-CW/HKIIT_DailyStickDrawer/main/cover_for_Xmas.jpeg"
+      },
+      {
+        local: "./cover_for_Xmas2.jpeg",
+        fallback: "https://raw.githubusercontent.com/HKIIT-CW/HKIIT_DailyStickDrawer/main/cover_for_Xmas2.jpeg"
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. 每日輪替聖誕祝福與歌聲資料庫（課程統一顯示：數碼媒體科技高級文憑）
+     * ============================================================================
+     */
+    const DMT_PROG_TITLE = "數碼媒體科技高級文憑";
+
+    const XMAS_CARDS = [
+      { stars: 4, title: "【冬日序曲 • 聖誕上吉】", quote: "聖誕鐘聲漸近，第一道星光為你點亮！放下忙碌，迎接充滿驚喜與靈感的節日。", songTitle: "Jingle Bells (星光八音盒)", melody: "jingle", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "用鏡頭與動態圖像捕捉冬日節慶光影，創作屬於你的視覺故事。" },
+      { stars: 5, title: "【靈感湧現 • 創意大吉】", quote: "今天你的腦海特別閃亮，任何天馬行空的點子都值得立刻記下來！", songTitle: "Deck the Halls (歡樂變奏)", melody: "deck", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "掌握 3D 建模與動畫製作，把聖誕奇想化為栩栩如生的立體世界。" },
+      { stars: 4, title: "【穩步向前 • 順心吉星】", quote: "像聖誕樹一層層掛上彩球，你累積的每一步努力都在發光。", songTitle: "Silent Night (暖心鋼琴盒)", melody: "silent", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "結合生成式 AI 與後期視覺特效，打造電影級的節慶創意短片。" },
+      { stars: 5, title: "【貴人相助 • 暖陽大吉】", quote: "一杯熱朱古力與好友的問候，會為你帶來意想不到的好機會！", songTitle: "We Wish You a Merry Christmas", melody: "wish", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "探索 AR/VR 沉浸式互動體驗，讓觀眾走進你親手設計的冬日舞台。" },
+      { stars: 4, title: "【突破框框 • 驚喜連連】", quote: "別害怕嘗試新方法，聖誕老人的雪橇也是從敢於起飛開始的！", songTitle: "Joy to the World (鐘聲版)", melody: "joy", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "跨媒體製作與互動光影投影設計，讓創意在大型展覽與舞台中發光。" },
+      { stars: 5, title: "【心想事成 • 滿載而歸】", quote: "你一直期待的小確幸正在派送中，保持微笑準備簽收吧！", songTitle: "Jingle Bells (輕快鈴聲版)", melody: "jingle", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "從動態圖像（Motion Graphics）到互動網頁，全方位展現你的設計美學。" },
+      { stars: 4, title: "【專注能量 • 效率滿分】", quote: "今天的你擁有超強專注力，難題在聖誕魔法面前都會迎刃而解。", songTitle: "Deck the Halls (冬日節奏)", melody: "deck", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "數碼聲音設計與配樂製作，用節奏與旋律為影像注入靈魂。" },
+      { stars: 5, title: "【魅力四射 • 人氣大吉】", quote: "你的熱情就像聖誕燈飾一樣溫暖周圍的人，好運正悄悄向你靠近。", songTitle: "We Wish You a Merry Christmas", melody: "wish", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "融合藝術觸覺與多媒體編程，創造讓人耳目一新的互動數碼體驗。" },
+      { stars: 4, title: "【悠然自得 • 療癒吉日】", quote: "給自己十分鐘聽一首聖誕歌，放鬆過後靈感會加倍湧現。", songTitle: "Silent Night (星空夜曲)", melody: "silent", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "體驗虛擬製作（Virtual Production）與實時渲染，開啟次世代影像大門。" },
+      { stars: 5, title: "【好事成雙 • 幸運加倍】", quote: "聖誕佳節快到了，雙倍的好心情與好消息正朝你飛奔而來！", songTitle: "Joy to the World (慶典版)", melody: "joy", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "UI/UX 互動介面與多媒體應用設計，讓科技產品兼具溫度與美感。" },
+      { stars: 4, title: "【勇氣滿滿 • 破關大吉】", quote: "遇到挑戰就當作聖誕冒險關卡，你比自己想像中更強大！", songTitle: "Jingle Bells (冒險序曲)", melody: "jingle", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "從概念草圖、分鏡腳本到數碼合成，一步步實現你的導演與創作夢。" },
+      { stars: 5, title: "【星光眷顧 • 夢想啟航】", quote: "把願望掛在心裡的聖誕樹上，接下來的日子會一步步替你實現。", songTitle: "We Wish You a Merry Christmas", melody: "wish", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "結合感測器與互動裝置藝術，讓觀眾用動作與聲音與作品對話。" },
+      { stars: 4, title: "【默契十足 • 團隊吉星】", quote: "與夥伴並肩作戰事半功倍，今天適合分享點子與互相打氣！", songTitle: "Deck the Halls (合唱八音盒)", melody: "deck", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "全方位影視製作與調色後期訓練，用畫面說出打動人心的好故事。" },
+      { stars: 5, title: "【星光熠熠 • 聖誕大吉】", quote: "聖誕氣氛越來越濃！你的才華正被看見，年底前必有驚喜收穫。", songTitle: "Silent Night (金鈴星光版)", melody: "silent", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "以 AI 輔助視覺與音樂創作，在柴灣校園打造專屬你的數碼作品集。" },
+      { stars: 5, title: "【閃耀時刻 • 實力大吉】", quote: "你過去種下的每一顆種子，都將在這個聖誕節開出最美的花。", songTitle: "Joy to the World (璀璨版)", melody: "joy", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "掌握 3D 角色設計與動態捕捉技術，賦予數碼角色生動表情與活力。" },
+      { stars: 4, title: "【暖心奇蹟 • 幸福滿溢】", quote: "一句真誠的感謝會帶來一整天的順心，好運就在日常細節裡。", songTitle: "Jingle Bells (暖爐音樂盒)", melody: "jingle", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "新媒體藝術與社交平台視覺企劃，讓你的創意在網絡世界迅速傳播。" },
+      { stars: 5, title: "【妙手生花 • 創作大吉】", quote: "今天的你藝術感爆棚，無論做設計、拍片還是寫歌都特別順手！", songTitle: "Deck the Halls (精靈工坊)", melody: "deck", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "結合生成式 AI 與特效合成，將天馬行空的想像化為震撼畫面。" },
+      { stars: 4, title: "【步履輕盈 • 快樂起飛】", quote: "聖誕假期越來越近啦！保持這份輕快節奏，把任務漂亮收尾。", songTitle: "We Wish You a Merry Christmas", melody: "wish", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "學習互動多媒體開發與視覺敘事，成為兼具審美與技術的跨界專才。" },
+      { stars: 5, title: "【超凡直覺 • 靈感大吉】", quote: "相信你的第一直覺，今天作出的決定會為你打開全新的大門！", songTitle: "Silent Night (極光之夜)", melody: "silent", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "探索立體投影 Mapping 與沉浸式空間設計，點亮城市每個角落。" },
+      { stars: 5, title: "【佳節臨近 • 驚喜預告】", quote: "聖誕節就快到啦！一份你期待已久的好消息正在加速靠近。", songTitle: "Joy to the World (節日鐘聲)", melody: "joy", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "實戰型工作室學習模式，與志同道合的夥伴共同製作專業數碼企劃。" },
+      { stars: 4, title: "【冬日團圓 • 溫暖吉星】", quote: "天氣轉涼，願你與摯愛親友共享溫暖美食，身心充滿能量！", songTitle: "Silent Night (冬夜暖心版)", melody: "silent", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "數碼插畫、動態海報與品牌視覺設計，讓每一份作品都充滿節日溫度。" },
+      { stars: 5, title: "【滿載祝福 • 順遂大吉】", quote: "所有繁瑣事情都會順利過關，只留下純粹的節日喜悅陪伴你。", songTitle: "Jingle Bells (雪橇鈴聲)", melody: "jingle", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "互動裝置、動態圖像與聲音藝術，讓創意突破傳統螢幕界限。" },
+      { stars: 5, title: "【星願成真 • 佳節上吉】", quote: "聖誕前奏已經響起，把煩惱交給昨天，把期待留給明天！", songTitle: "Deck the Halls (冬日派對)", melody: "deck", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "在 HKIIT 柴灣校園運用專業錄影廠與多媒體設備，實現你的創作藍圖。" },
+      { stars: 5, title: "【平安夜奇蹟 • 璀璨星光】", quote: "今晚是平安夜！願最溫柔的星光照亮你的每一個夢想，平安喜樂！", songTitle: "Silent Night (平安夜特別版)", melody: "silent", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "用數碼媒體科技記錄美好瞬間，讓創意與科技成為你最閃亮的禮物！" },
+      { stars: 5, title: "【MERRY CHRISTMAS • 聖誕快樂】", quote: "聖誕快樂！願這份節日星光陪伴你一整年，永遠閃耀自信光芒！", songTitle: "We Wish You a Merry Christmas (慶典版)", melody: "wish", mp3Url: "", prog: DMT_PROG_TITLE, progDesc: "感謝你與我們一同迎接聖誕佳節！新一年繼續用數碼媒體創作精彩！" }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. 日期與每日狀態管理（每天一張，不可自選日期）
+     * ============================================================================
+     */
+    const STORAGE_KEY = "hkiit_xmas_daily_card_v5";
+    let soundEnabled = true;
+    let isScratchedToday = false;
+    let currentCard = XMAS_CARDS[0];
+    let isPlayingMusic = false;
+    let audioCtx = null;
+    let musicLoopTimer = null;
+    let countdownInterval = null;
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function hasScratchedDate(dateKey) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        return Boolean(data[dateKey]);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markTodayScratched(dateKey) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const data = raw ? JSON.parse(raw) : {};
+        data[dateKey] = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function getChristmasCountdownInfo() {
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const date = now.getDate();
+
+      if (month === 12 && date === 25) {
+        return { status: "today", daysLeft: 0 };
+      }
+      if (month === 12 && date > 25) {
+        return { status: "after", daysLeft: 0 };
+      }
+
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const xmasStart = new Date(now.getFullYear(), 11, 25);
+      const diffDays = Math.ceil((xmasStart - todayStart) / (1000 * 60 * 60 * 24));
+      return { status: "upcoming", daysLeft: Math.max(1, diffDays) };
+    }
+
+    /**
+     * ============================================================================
+     * 4. 內建 Web Audio API 聖誕音樂盒合成器 & 音效
+     * ============================================================================
+     */
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playWinChime() {
+      if (!soundEnabled) return;
+      ensureAudioContext();
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+      const now = audioCtx.currentTime;
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+        gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.09 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.65);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + 0.7);
+      });
+    }
+
+    const MELODIES = {
+      jingle: [
+        [659.25, 0.28], [659.25, 0.28], [659.25, 0.55],
+        [659.25, 0.28], [659.25, 0.28], [659.25, 0.55],
+        [659.25, 0.28], [783.99, 0.28], [523.25, 0.4], [587.33, 0.2], [659.25, 0.85],
+        [698.46, 0.28], [698.46, 0.28], [698.46, 0.4], [698.46, 0.2],
+        [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.28],
+        [659.25, 0.28], [587.33, 0.28], [587.33, 0.28], [659.25, 0.28], [587.33, 0.55], [783.99, 0.65]
+      ],
+      wish: [
+        [392.00, 0.32], [523.25, 0.32], [523.25, 0.18], [587.33, 0.18], [523.25, 0.18], [493.88, 0.18],
+        [440.00, 0.32], [440.00, 0.32], [440.00, 0.32],
+        [587.33, 0.32], [587.33, 0.18], [659.25, 0.18], [587.33, 0.18], [523.25, 0.18],
+        [493.88, 0.32], [392.00, 0.32], [392.00, 0.32],
+        [659.25, 0.32], [659.25, 0.18], [698.46, 0.18], [659.25, 0.18], [587.33, 0.18],
+        [523.25, 0.32], [440.00, 0.32], [392.00, 0.18], [392.00, 0.18],
+        [440.00, 0.32], [587.33, 0.32], [493.88, 0.32], [523.25, 0.75]
+      ],
+      silent: [
+        [392.00, 0.55], [440.00, 0.22], [392.00, 0.35], [329.63, 0.85],
+        [392.00, 0.55], [440.00, 0.22], [392.00, 0.35], [329.63, 0.85],
+        [587.33, 0.65], [587.33, 0.32], [493.88, 0.85],
+        [523.25, 0.65], [523.25, 0.32], [392.00, 0.85]
+      ],
+      deck: [
+        [587.33, 0.42], [523.25, 0.18], [493.88, 0.3], [440.00, 0.3],
+        [392.00, 0.3], [440.00, 0.3], [493.88, 0.3], [392.00, 0.3],
+        [440.00, 0.18], [493.88, 0.18], [523.25, 0.18], [440.00, 0.18],
+        [493.88, 0.42], [440.00, 0.18], [392.00, 0.3], [369.99, 0.3], [392.00, 0.65]
+      ],
+      joy: [
+        [783.99, 0.4], [739.99, 0.3], [659.25, 0.18], [587.33, 0.55],
+        [523.25, 0.22], [493.88, 0.4], [440.00, 0.4], [392.00, 0.65],
+        [587.33, 0.25], [659.25, 0.55], [659.25, 0.25], [739.99, 0.55],
+        [739.99, 0.25], [783.99, 0.8]
+      ]
+    };
+
+    function stopChristmasMusic() {
+      isPlayingMusic = false;
+      if (musicLoopTimer) {
+        clearTimeout(musicLoopTimer);
+        musicLoopTimer = null;
+      }
+      const customAudio = document.getElementById("customAudioPlayer");
+      customAudio.pause();
+      customAudio.currentTime = 0;
+
+      document.getElementById("playMusicIcon").className = "fa-solid fa-play text-sm ml-0.5";
+      document.getElementById("equalizerBars").classList.remove("playing");
+    }
+
+    function startChristmasMusic(cardData) {
+      if (!soundEnabled) {
+        showToast("目前為靜音模式，請先開啟右上角喇叭圖示");
+        return;
+      }
+      stopChristmasMusic();
+      isPlayingMusic = true;
+      document.getElementById("playMusicIcon").className = "fa-solid fa-pause text-sm";
+      document.getElementById("equalizerBars").classList.add("playing");
+
+      if (cardData.mp3Url && cardData.mp3Url.trim() !== "") {
+        const customAudio = document.getElementById("customAudioPlayer");
+        customAudio.src = cardData.mp3Url;
+        customAudio.loop = true;
+        customAudio.play().catch(() => {
+          playSynthMelody(cardData.melody || "jingle");
         });
+      } else {
+        playSynthMelody(cardData.melody || "jingle");
+      }
+    }
 
-        function toggleLanguage() {
-            currentLang = currentLang === 'zh' ? 'en' : 'zh';
-            document.documentElement.lang = currentLang === 'zh' ? 'zh-HK' : 'en';
-            applyLanguageUI();
-            renderCurrentCardText();
+    function playSynthMelody(melodyKey) {
+      if (!isPlayingMusic || !soundEnabled) return;
+      ensureAudioContext();
+      const seq = MELODIES[melodyKey] || MELODIES.jingle;
+      let offset = 0;
+      const startTime = audioCtx.currentTime + 0.05;
 
-            if (!isScratchedComplete && scratchedPixelsPercentage === 0) {
-                drawGoldFoilOverlay();
-            }
+      seq.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime + offset);
+
+        gain.gain.setValueAtTime(0.0001, startTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.14, startTime + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + offset + dur * 0.95);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime + offset);
+        osc.stop(startTime + offset + dur);
+
+        offset += dur;
+      });
+
+      musicLoopTimer = setTimeout(() => {
+        if (isPlayingMusic && soundEnabled) {
+          playSynthMelody(melodyKey);
+        }
+      }, (offset + 0.6) * 1000);
+    }
+
+    /**
+     * ============================================================================
+     * 5. 渲染今日卡片與聖誕倒數提示
+     * ============================================================================
+     */
+    function renderTodayCard() {
+      const now = new Date();
+      const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      const dateBadgeStr = `${monthNames[now.getMonth()]} ${String(now.getDate()).padStart(2, "0")}`;
+      document.getElementById("cardDateBadge").textContent = dateBadgeStr;
+
+      const cardIndex = (now.getDate() - 1) % XMAS_CARDS.length;
+      currentCard = XMAS_CARDS[cardIndex];
+
+      const todayKey = getTodayDateKey();
+      isScratchedToday = hasScratchedDate(todayKey);
+
+      const xmasInfo = getChristmasCountdownInfo();
+      const bannerEl = document.getElementById("countdownBanner");
+      const remainTagEl = document.getElementById("xmasRemainTag");
+
+      if (xmasInfo.status === "today") {
+        bannerEl.innerHTML = `🎅 <span class="text-amber-300 font-bold">Merry Christmas！</span>今天就是聖誕節，刮開領取節日祝福！`;
+        remainTagEl.textContent = "🎄 MERRY XMAS!";
+      } else if (xmasInfo.status === "after") {
+        bannerEl.innerHTML = `✨ <span class="text-amber-300 font-bold">聖誕佳節愉快！</span>祝你新一年繼續閃耀光芒！`;
+        remainTagEl.textContent = "✨ HOLIDAY SEASON";
+      } else {
+        bannerEl.innerHTML = `🎄 聖誕節快到了！距離聖誕還有 <span class="text-red-300 font-bold">${xmasInfo.daysLeft}</span> 日`;
+        remainTagEl.textContent = `🎄 倒數 ${xmasInfo.daysLeft} 日`;
+      }
+
+      const starsRow = document.getElementById("luckyStarsRow");
+      starsRow.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const star = document.createElement("i");
+        star.className = i <= currentCard.stars
+          ? "fa-solid fa-star text-amber-300 drop-shadow"
+          : "fa-regular fa-star text-amber-300/30";
+        starsRow.appendChild(star);
+      }
+
+      document.getElementById("fortuneTitle").textContent = currentCard.title;
+      document.getElementById("fortuneQuote").textContent = currentCard.quote;
+      document.getElementById("songTitleText").textContent = currentCard.songTitle;
+      document.getElementById("programmeTitle").textContent = currentCard.prog;
+      document.getElementById("programmeDesc").textContent = currentCard.progDesc;
+
+      setupScratchCanvas(isScratchedToday);
+      updateBottomStatus(isScratchedToday);
+    }
+
+    function updateBottomStatus(revealed) {
+      const timerEl = document.getElementById("nextUnlockTimer");
+      const shareBtn = document.getElementById("shareBtn");
+      const statusPill = document.getElementById("cardStatusPill");
+
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+
+      if (!revealed) {
+        statusPill.innerHTML = `<i class="fa-solid fa-sparkles text-amber-300 mr-0.5"></i>今日限定卡`;
+        timerEl.innerHTML = `<i class="fa-solid fa-hand-pointer text-amber-300"></i><span>用手指刮開聖誕圖解鎖今日祝福</span>`;
+        shareBtn.classList.add("hidden");
+        shareBtn.classList.remove("inline-flex");
+      } else {
+        statusPill.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-0.5"></i>今日已解鎖`;
+        shareBtn.classList.remove("hidden");
+        shareBtn.classList.add("inline-flex");
+
+        const updateClock = () => {
+          const now = new Date();
+          const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+          const diff = Math.max(0, tomorrow - now);
+          const hh = String(Math.floor(diff / 3600000)).padStart(2, "0");
+          const mm = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+          const ss = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+          timerEl.innerHTML = `<i class="fa-regular fa-clock text-emerald-300"></i><span>明日新卡解鎖：${hh}:${mm}:${ss}</span>`;
+        };
+        updateClock();
+        countdownInterval = setInterval(updateClock, 1000);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 6. 刮刮樂 Canvas 聖誕插畫封面繪製與觸控刮除互動
+     * ============================================================================
+     */
+    let isDrawing = false;
+    let scratchCompleted = false;
+    let scratchStrokeCount = 0;
+
+    function drawRoundedPill(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function paintCoverImageOnCanvas(ctx, img, rect) {
+      if (scratchCompleted) return;
+      ctx.globalCompositeOperation = "source-over";
+
+      const imgRatio = img.width / img.height;
+      const boxRatio = rect.width / rect.height;
+      let drawW, drawH, offsetX, offsetY;
+
+      if (imgRatio > boxRatio) {
+        drawH = rect.height;
+        drawW = rect.height * imgRatio;
+        offsetX = (rect.width - drawW) / 2;
+        offsetY = 0;
+      } else {
+        drawW = rect.width;
+        drawH = rect.width / imgRatio;
+        offsetX = 0;
+        offsetY = (rect.height - drawH) / 2;
+      }
+
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+      const pillW = Math.min(224, rect.width - 32);
+      const pillH = 30;
+      const pillX = (rect.width - pillW) / 2;
+      const pillY = rect.height - 42;
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+      drawRoundedPill(ctx, pillX, pillY, pillW, pillH, 15);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.5)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.textAlign = "center";
+      ctx.font = "bold 12px 'Noto Sans TC', sans-serif";
+      ctx.fillText("✦ 用手指刮開聖誕圖領取祝福 ✦", rect.width / 2, pillY + 19);
+    }
+
+    function setupScratchCanvas(alreadyRevealed) {
+      const canvas = document.getElementById("scratchCanvas");
+      const container = canvas.parentElement;
+      const rect = container.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      if (alreadyRevealed) {
+        scratchCompleted = true;
+        canvas.style.opacity = "0";
+        canvas.style.pointerEvents = "none";
+        return;
+      }
+
+      scratchCompleted = false;
+      canvas.style.opacity = "1";
+      canvas.style.pointerEvents = "auto";
+      ctx.globalCompositeOperation = "source-over";
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, "#b91c1c");
+      grad.addColorStop(0.5, "#d97706");
+      grad.addColorStop(1, "#991b1b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      const todayCover = XMAS_COVERS[new Date().getDate() % XMAS_COVERS.length];
+      const coverImg = new Image();
+      coverImg.crossOrigin = "anonymous";
+
+      coverImg.onload = () => {
+        paintCoverImageOnCanvas(ctx, coverImg, rect);
+      };
+
+      coverImg.onerror = () => {
+        if (coverImg.src !== todayCover.fallback) {
+          coverImg.src = todayCover.fallback;
+        }
+      };
+
+      coverImg.src = todayCover.local;
+    }
+
+    function getPointerPos(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function scratchAt(x, y) {
+      if (scratchCompleted) return;
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function checkScratchProgress() {
+      if (scratchCompleted) return;
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+      try {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentPixels = 0;
+        const step = 32;
+        let totalSampled = 0;
+
+        for (let i = 3; i < imgData.length; i += 4 * step) {
+          totalSampled++;
+          if (imgData[i] < 128) transparentPixels++;
         }
 
-        function applyLanguageUI() {
-            const t = I18N[currentLang];
-            document.title = t.pageTitle;
-            document.getElementById('langToggleBtn').textContent = t.langBtnLabel;
-            document.getElementById('soundToggleBtn').title = t.soundBtnTitle;
-            document.getElementById('mainHeadline').textContent = t.mainHeadline;
-            document.getElementById('courseHeaderLabel').textContent = t.courseHeaderLabel;
-            document.getElementById('luckIndexLabel').textContent = t.luckIndexLabel;
-            document.getElementById('soulSongLabel').textContent = t.soulSongLabel;
-            document.getElementById('youtubeBtnLabel').textContent = t.youtubeBtnLabel;
-            document.getElementById('shareBtnLabel').textContent = t.shareBtnLabel;
-            document.getElementById('newCardBtnLabel').textContent = t.newCardBtnLabel;
-
-            const progressEl = document.getElementById('progressText');
-            if (progressEl) {
-                progressEl.textContent = scratchedPixelsPercentage === 0
-                    ? t.promptStart
-                    : t.promptProgress(Math.min(100, scratchedPixelsPercentage));
-            }
+        if (transparentPixels / totalSampled > 0.42) {
+          completeScratchReveal();
         }
+      } catch (e) {
+        scratchStrokeCount++;
+        if (scratchStrokeCount > 18) completeScratchReveal();
+      }
+    }
 
-        function renderCurrentCardText() {
-            if (!currentCard) return;
-            const isEn = currentLang === 'en';
+    function completeScratchReveal() {
+      if (scratchCompleted) return;
+      scratchCompleted = true;
+      isScratchedToday = true;
 
-            const title = (isEn && currentCard.title_en) ? currentCard.title_en : currentCard.title;
-            const quote = (isEn && currentCard.quote_en) ? currentCard.quote_en : currentCard.quote;
-            const songTitle = (isEn && currentCard.songTitle_en) ? currentCard.songTitle_en : currentCard.songTitle;
-            const songDesc = (isEn && currentCard.songDesc_en) ? currentCard.songDesc_en : currentCard.songDesc;
+      const canvas = document.getElementById("scratchCanvas");
+      canvas.style.opacity = "0";
+      canvas.style.pointerEvents = "none";
 
-            const cardTitle = document.getElementById('cardTitle');
-            if (cardTitle) cardTitle.textContent = title;
+      markTodayScratched(getTodayDateKey());
+      updateBottomStatus(true);
+      launchConfetti();
+      playWinChime();
 
-            const cardQuote = document.getElementById('cardQuote');
-            if (cardQuote) cardQuote.textContent = isEn ? `"${quote}"` : `「${quote}」`;
+      setTimeout(() => {
+        if (soundEnabled) startChristmasMusic(currentCard);
+      }, 650);
+    }
 
-            const cardSongTitle = document.getElementById('cardSongTitle');
-            if (cardSongTitle) cardSongTitle.textContent = songTitle;
+    /**
+     * ============================================================================
+     * 7. 背景飄雪與慶祝彩紙特效
+     * ============================================================================
+     */
+    function initSnowEffect() {
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
 
-            const cardSongDesc = document.getElementById('cardSongDesc');
-            if (cardSongDesc) cardSongDesc.textContent = songDesc;
+      const flakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.8 + 0.35,
+        drift: Math.random() * 0.6 - 0.3
+      }));
 
-            const cardYoutubeBtn = document.getElementById('cardYoutubeBtn');
-            if (cardYoutubeBtn) cardYoutubeBtn.href = currentCard.youtubeUrl;
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
 
-            const cardCourseName = document.getElementById('cardCourseName');
-            if (cardCourseName) cardCourseName.textContent = currentCard.courseName;
+      function animateSnow() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        flakes.forEach((f) => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.speedY;
+          f.x += f.drift;
+          if (f.y > h) {
+            f.y = -5;
+            f.x = Math.random() * w;
+          }
+        });
+        requestAnimationFrame(animateSnow);
+      }
+      animateSnow();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = (canvas.width = window.innerWidth);
+      const h = (canvas.height = window.innerHeight);
+      const colors = ["#fde68a", "#f59e0b", "#ef4444", "#10b981", "#ffffff"];
+
+      const particles = Array.from({ length: 75 }, () => ({
+        x: w / 2,
+        y: h * 0.42,
+        vx: (Math.random() - 0.5) * 12,
+        vy: (Math.random() - 0.8) * 13,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12,
+        alpha: 1
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        particles.forEach((p) => {
+          if (p.alpha <= 0) return;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.rotation += p.vRot;
+          p.alpha -= 0.014;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, w, h);
+      }
+      frame();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      setTimeout(() => toast.classList.add("opacity-0"), 2200);
+    }
+
+    /**
+     * ============================================================================
+     * 8. 事件綁定與初始化
+     * ============================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      initSnowEffect();
+
+      document.getElementById("soundToggleBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        const icon = document.getElementById("soundIcon");
+        if (soundEnabled) {
+          icon.className = "fa-solid fa-volume-high text-sm";
+          showToast("已開啟聖誕音效與音樂");
+        } else {
+          icon.className = "fa-solid fa-volume-xmark text-sm text-red-300";
+          stopChristmasMusic();
+          showToast("已切換為靜音");
         }
+      });
 
-        function initWebAudio() {
-            try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) audioCtx = new AudioContext();
-            } catch(e) {}
+      document.getElementById("playMusicBtn").addEventListener("click", () => {
+        if (isPlayingMusic) {
+          stopChristmasMusic();
+        } else {
+          startChristmasMusic(currentCard);
         }
+      });
 
-        /* Authentic Paper Scratching Sound (刮紙聲) Generator */
-        function playScratchSound(xPosRatio = 0.5) {
-            if (!soundEnabled || !audioCtx) return;
-            const now = Date.now();
-            if (now - lastScratchSoundTime < 45) return;
-            lastScratchSoundTime = now;
-
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            try {
-                const duration = 0.045; // seconds per scratch hit
-                const bufferSize = Math.floor(audioCtx.sampleRate * duration);
-                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                const data = buffer.getChannelData(0);
-
-                // Synthesize paper scrape noise with subtle micro friction impulses
-                for (let i = 0; i < bufferSize; i++) {
-                    let white = Math.random() * 2 - 1;
-                    if (Math.random() < 0.12) {
-                        white *= 1.8; // Granular paper texture impulse
-                    }
-                    data[i] = white;
-                }
-
-                const noise = audioCtx.createBufferSource();
-                noise.buffer = buffer;
-
-                // Bandpass filter centered around 3.8kHz - 5.0kHz for authentic paper scraping sound
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(3800 + Math.random() * 1200, audioCtx.currentTime);
-                filter.Q.setValueAtTime(1.8 + Math.random() * 0.8, audioCtx.currentTime);
-
-                const gain = audioCtx.createGain();
-                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + duration);
-
-                // Dynamic stereo panning mapped to touch X location
-                let panner = null;
-                if (typeof audioCtx.createStereoPanner === 'function') {
-                    panner = audioCtx.createStereoPanner();
-                    const panVal = Math.max(-1, Math.min(1, (xPosRatio * 2) - 1));
-                    panner.pan.setValueAtTime(panVal, audioCtx.currentTime);
-                }
-
-                noise.connect(filter);
-                if (panner) {
-                    filter.connect(panner);
-                    panner.connect(gain);
-                } else {
-                    filter.connect(gain);
-                }
-                gain.connect(audioCtx.destination);
-
-                noise.start();
-            } catch(e) {}
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const shareText = `🎄 HKIIT 聖誕星光刮刮卡\n${currentCard.title}\n${currentCard.quote}\n♪ 今日專屬聖誕歌聲：${currentCard.songTitle}`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "HKIIT 聖誕星光刮刮卡", text: shareText });
+            return;
+          } catch (e) {}
         }
-
-        function playVictoryChime() {
-            if (!soundEnabled || !audioCtx) return;
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-
-            const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
-            notes.forEach((freq, idx) => {
-                setTimeout(() => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.55);
-                }, idx * 90);
-            });
+        try {
+          await navigator.clipboard.writeText(shareText);
+          showToast("已複製今日聖誕運勢，快去分享吧！");
+        } catch (e) {
+          showToast("複製失敗，請手動截圖分享！");
         }
+      });
 
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            const icon = document.getElementById('soundIcon');
-            const t = I18N[currentLang];
-            if (soundEnabled) {
-                icon.className = "fa-solid fa-volume-high text-xs";
-                showToast(t.soundOnToast);
-            } else {
-                icon.className = "fa-solid fa-volume-xmark text-xs text-slate-500";
-                showToast(t.soundOffToast);
-            }
-        }
+      const scratchCanvas = document.getElementById("scratchCanvas");
+      const startHandler = (e) => {
+        if (scratchCompleted) return;
+        isDrawing = true;
+        const pos = getPointerPos(scratchCanvas, e);
+        scratchAt(pos.x, pos.y);
+      };
+      const moveHandler = (e) => {
+        if (!isDrawing || scratchCompleted) return;
+        e.preventDefault();
+        const pos = getPointerPos(scratchCanvas, e);
+        scratchAt(pos.x, pos.y);
+        scratchStrokeCount++;
+      };
+      const endHandler = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        checkScratchProgress();
+      };
 
-        function initCanvasScratch() {
-            canvas = document.getElementById('scratchCanvas');
-            ctx = canvas.getContext('2d', { willReadFrequently: true });
+      scratchCanvas.addEventListener("mousedown", startHandler);
+      window.addEventListener("mousemove", moveHandler);
+      window.addEventListener("mouseup", endHandler);
 
-            resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
+      scratchCanvas.addEventListener("touchstart", startHandler, { passive: true });
+      scratchCanvas.addEventListener("touchmove", moveHandler, { passive: false });
+      scratchCanvas.addEventListener("touchend", endHandler);
 
-            canvas.addEventListener('mousedown', startScratching);
-            canvas.addEventListener('touchstart', startScratching, { passive: false });
-
-            window.addEventListener('mousemove', scratchMove);
-            window.addEventListener('touchmove', scratchMove, { passive: false });
-
-            window.addEventListener('mouseup', stopScratching);
-            window.addEventListener('touchend', stopScratching);
-        }
-
-        /* Mobile address bar scroll fix logic */
-        function resizeCanvas() {
-            if (!canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            const newWidth = Math.round(rect.width);
-            const newHeight = Math.round(rect.height);
-
-            if (canvas.width !== newWidth || canvas.height !== newHeight) {
-                canvas.width = newWidth;
-                canvas.height = newHeight;
-            }
-
-            // CRITICAL FIX: If already revealed, NEVER redraw gold foil overlay!
-            if (isScratchedComplete) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            } else {
-                drawGoldFoilOverlay();
-            }
-        }
-
-        function drawGoldFoilOverlay() {
-            if (!canvas || isScratchedComplete) return;
-            ctx.globalCompositeOperation = 'source-over';
-
-            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            grad.addColorStop(0, '#ca8a04');
-            grad.addColorStop(0.3, '#fde047');
-            grad.addColorStop(0.5, '#a16207');
-            grad.addColorStop(0.7, '#fef9c3');
-            grad.addColorStop(1, '#854d0e');
-
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-            for (let i = 0; i < canvas.height; i += 4) {
-                ctx.fillRect(0, i, canvas.width, 1.5);
-            }
-
-            // Scratch overlay surface text
-            ctx.fillStyle = '#451a03';
-            ctx.font = currentLang === 'en' ? '900 15px "Outfit", sans-serif' : '900 16px "Noto Sans TC", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(I18N[currentLang].canvasHeadline, canvas.width / 2, canvas.height / 2 - 12);
-
-            ctx.fillStyle = '#78350f';
-            ctx.font = '600 11px sans-serif';
-            ctx.fillText('HKIIT CHAI WAN SOUVENIR', canvas.width / 2, canvas.height / 2 + 16);
-        }
-
-        function startScratching(e) {
-            if (isScratchedComplete) return;
-            e.preventDefault();
-            isDrawing = true;
-            scratchAtPoint(e);
-        }
-
-        function scratchMove(e) {
-            if (!isDrawing || isScratchedComplete) return;
-            e.preventDefault();
-            scratchAtPoint(e);
-        }
-
-        function stopScratching() {
-            if (!isDrawing) return;
-            isDrawing = false;
-            checkScratchedPercentage();
-        }
-
-        function scratchAtPoint(e) {
-            const rect = canvas.getBoundingClientRect();
-            let clientX, clientY;
-
-            if (e.touches && e.touches.length > 0) {
-                clientX = e.touches[0].clientX;
-                clientY = e.touches[0].clientY;
-            } else {
-                clientX = e.clientX;
-                clientY = e.clientY;
-            }
-
-            const x = clientX - rect.left;
-            const y = clientY - rect.top;
-
-            ctx.globalCompositeOperation = 'destination-out';
-            ctx.beginPath();
-            ctx.arc(x, y, 22, 0, Math.PI * 2);
-            ctx.fill();
-
-            const xRatio = canvas.width > 0 ? x / canvas.width : 0.5;
-            playScratchSound(xRatio);
-
-            if ("vibrate" in navigator && Math.random() > 0.6) {
-                navigator.vibrate(15);
-            }
-
-            if (Math.random() > 0.7) {
-                checkScratchedPercentage();
-            }
-        }
-
-        function checkScratchedPercentage() {
-            if (isScratchedComplete) return;
-
-            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const pixels = imageData.data;
-            let transparentPixels = 0;
-
-            for (let i = 3; i < pixels.length; i += 16) {
-                if (pixels[i] === 0) {
-                    transparentPixels++;
-                }
-            }
-
-            const totalSampledPixels = pixels.length / 16;
-            scratchedPixelsPercentage = Math.round((transparentPixels / totalSampledPixels) * 100);
-
-            const progressEl = document.getElementById('progressText');
-            if (progressEl) {
-                progressEl.textContent = I18N[currentLang].promptProgress(Math.min(100, scratchedPixelsPercentage));
-            }
-
-            // AUTO REVEAL threshold set to 15%
-            if (scratchedPixelsPercentage >= 15) {
-                revealFullCard();
-            }
-        }
-
-        function revealFullCard() {
-            isScratchedComplete = true;
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            canvas.classList.add('pointer-events-none');
-            
-            const promptEl = document.getElementById('scratchPrompt');
-            if (promptEl) promptEl.classList.add('opacity-0', 'pointer-events-none');
-
-            const cardContent = document.getElementById('cardRevealedContent');
-            if (cardContent) cardContent.classList.remove('opacity-0');
-
-            // Reveal Course Block
-            const courseBlock = document.getElementById('courseBlock');
-            if (courseBlock) {
-                courseBlock.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
-                courseBlock.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
-            }
-
-            // Reveal Youtube Block
-            const youtubeBlock = document.getElementById('youtubeBlock');
-            if (youtubeBlock) {
-                youtubeBlock.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
-                youtubeBlock.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
-            }
-
-            playVictoryChime();
-            triggerConfetti();
-
-            if ("vibrate" in navigator) {
-                navigator.vibrate([100, 50, 150]);
-            }
-        }
-
-        function pickNewRandomCard() {
-            isScratchedComplete = false;
-            scratchedPixelsPercentage = 0;
-            
-            if (canvas) {
-                canvas.classList.remove('pointer-events-none');
-            }
-
-            const randomIndex = Math.floor(Math.random() * cardsPool.length);
-            currentCard = cardsPool[randomIndex];
-
-            const starsContainer = document.getElementById('starsContainer');
-            if (starsContainer) {
-                starsContainer.innerHTML = '';
-                for (let i = 1; i <= 5; i++) {
-                    if (i <= currentCard.stars) {
-                        starsContainer.innerHTML += `<i class="fa-solid fa-star"></i>`;
-                    } else {
-                        starsContainer.innerHTML += `<i class="fa-regular fa-star text-slate-700"></i>`;
-                    }
-                }
-            }
-
-            renderCurrentCardText();
-
-            // Reset Course Block to invisible state without layout shift
-            const courseBlock = document.getElementById('courseBlock');
-            if (courseBlock) {
-                courseBlock.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-                courseBlock.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
-            }
-
-            // Reset Youtube Block to invisible state without layout shift
-            const youtubeBlock = document.getElementById('youtubeBlock');
-            if (youtubeBlock) {
-                youtubeBlock.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-                youtubeBlock.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
-            }
-
-            const cardContent = document.getElementById('cardRevealedContent');
-            if (cardContent) cardContent.classList.remove('opacity-0');
-
-            const promptEl = document.getElementById('scratchPrompt');
-            if (promptEl) promptEl.classList.remove('opacity-0', 'pointer-events-none');
-
-            const progressEl = document.getElementById('progressText');
-            if (progressEl) progressEl.textContent = I18N[currentLang].promptStart;
-
-            drawGoldFoilOverlay();
-        }
-
-        function openYoutubeLink(e, url) {
-            if (e) e.stopPropagation();
-            if (url && url !== '#') {
-                window.open(url, '_blank');
-            }
-        }
-
-        function triggerConfetti() {
-            const canvasC = document.getElementById('confettiCanvas');
-            if (!canvasC) return;
-            const ctxC = canvasC.getContext('2d');
-            canvasC.width = window.innerWidth;
-            canvasC.height = window.innerHeight;
-
-            const particles = [];
-            const colors = ['#fde047', '#eab308', '#ca8a04', '#ffffff', '#ef4444', '#a855f7'];
-
-            for (let i = 0; i < 80; i++) {
-                particles.push({
-                    x: canvasC.width / 2,
-                    y: canvasC.height / 2,
-                    vx: (Math.random() - 0.5) * 14,
-                    vy: (Math.random() - 0.8) * 16,
-                    size: Math.random() * 7 + 4,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    alpha: 1,
-                    rotation: Math.random() * 360,
-                    spin: (Math.random() - 0.5) * 12
-                });
-            }
-
-            function render() {
-                ctxC.clearRect(0, 0, canvasC.width, canvasC.height);
-                let alive = false;
-
-                particles.forEach(p => {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += 0.35;
-                    p.alpha -= 0.015;
-                    p.rotation += p.spin;
-
-                    if (p.alpha > 0) {
-                        alive = true;
-                        ctxC.save();
-                        ctxC.translate(p.x, p.y);
-                        ctxC.rotate((p.rotation * Math.PI) / 180);
-                        ctxC.globalAlpha = Math.max(0, p.alpha);
-                        ctxC.fillStyle = p.color;
-                        ctxC.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-                        ctxC.restore();
-                    }
-                });
-
-                if (alive) {
-                    requestAnimationFrame(render);
-                } else {
-                    ctxC.clearRect(0, 0, canvasC.width, canvasC.height);
-                }
-            }
-            render();
-        }
-
-        function shareResult() {
-            if (!currentCard) return;
-
-            const isEn = currentLang === 'en';
-            const t = I18N[currentLang];
-            const title = (isEn && currentCard.title_en) ? currentCard.title_en : currentCard.title;
-            const quote = (isEn && currentCard.quote_en) ? currentCard.quote_en : currentCard.quote;
-            const songTitle = (isEn && currentCard.songTitle_en) ? currentCard.songTitle_en : currentCard.songTitle;
-
-            const starsTxt = "★".repeat(currentCard.stars) + "☆".repeat(5 - currentCard.stars);
-            const shareText = t.shareBody(starsTxt, title, currentCard.courseName, quote, songTitle, currentCard.youtubeUrl);
-
-            if (navigator.share) {
-                navigator.share({
-                    title: t.shareTitle,
-                    text: shareText,
-                    url: window.location.href
-                }).catch(() => copyToClipboard(shareText));
-            } else {
-                copyToClipboard(shareText);
-            }
-        }
-
-        function copyToClipboard(text) {
-            const t = I18N[currentLang];
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast(t.copySuccessToast);
-            } catch (err) {
-                showToast(t.copyFailToast);
-            }
-            document.body.removeChild(textarea);
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toastText');
-            if (toastText) toastText.textContent = msg;
-            if (toast) {
-                toast.classList.remove('opacity-0', 'pointer-events-none');
-                setTimeout(() => {
-                    toast.classList.add('opacity-0', 'pointer-events-none');
-                }, 2500);
-            }
-        }
-    </script>
+      renderTodayCard();
+    });
+  </script>
 </body>
 </html>
